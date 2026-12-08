@@ -20,7 +20,7 @@
 :root{
   --bg:#F2F2F7; --card:#FFFFFF; --fill:#EEEEF3; --ink:#1C1C1E; --mut:#6E6E73; --line:rgba(60,60,67,.13);
   --pri:#2F6FEB; --on-pri:#fff; --p1:#3F78C4; --p2:#E3962B; --ok:#1F9D55; --warn:#B86E00; --bad:#D92D20;
-  --warn-bg:#FFF4E0; --bad-bg:#FDECEA; --ok-bg:#E6F6EC;
+  --warn-bg:#FFF4E0; --bad-bg:#FDECEA; --ok-bg:#E6F6EC; --cm:#8E8E93; --mt:#7B5CE6; --cl:#0FA39A;
   --r:16px; --shadow:0 1px 2px rgba(0,0,0,.04);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
 }
@@ -28,7 +28,7 @@
   :root{
     --bg:#000000; --card:#1C1C1E; --fill:#2C2C2E; --ink:#F2F2F7; --mut:#98989F; --line:rgba(84,84,88,.55);
     --pri:#4C8DFF; --p1:#6A9BE0; --p2:#F0AA45; --ok:#32D074; --warn:#FFB340; --bad:#FF6961;
-    --warn-bg:#3A2A0C; --bad-bg:#3B1614; --ok-bg:#0F2E1C; --shadow:none;
+    --warn-bg:#3A2A0C; --bad-bg:#3B1614; --ok-bg:#0F2E1C; --shadow:none; --cm:#8E8E93; --mt:#A08BFF; --cl:#2FD0BE;
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -67,15 +67,36 @@ main{max-width:600px;margin:0 auto;padding:6px 16px calc(96px + env(safe-area-in
 .bar{height:10px;border-radius:5px;overflow:hidden;display:flex;background:var(--fill);margin-bottom:6px}
 .bar i{display:block;height:100%;transition:width .25s}
 .legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
-.person{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.person .who{font-weight:650;display:flex;align-items:center;gap:8px}
-.person .sw{width:10px;height:10px;border-radius:3px}
-.person .amt{font-size:24px;font-weight:750;letter-spacing:-.01em;grid-column:1}
-.person .left{font-size:14px;color:var(--mut);grid-column:1}
-.person .acts{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.chip{border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;background:var(--fill);text-align:center;min-width:104px}
-.chip.done{background:var(--ok-bg);color:var(--ok)}
-.chip.pri{background:var(--pri);color:var(--on-pri)}
+.pb{padding:14px 0 6px;border-top:1px solid var(--line)}
+.pb .hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pb .hd b{font-size:17px;display:flex;align-items:center;gap:8px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.split{height:8px;border-radius:4px;overflow:hidden;display:flex;background:var(--fill);margin:10px 0 4px}
+.split i{display:block;height:100%}
+.tr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 0}
+.ck{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;font-weight:800;color:transparent;transition:.15s}
+.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.tr .t{font-weight:600;font-size:15px;min-width:0}
+.tr .t small{display:block;font-weight:400;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:10px;padding:9px 11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cp svg{width:14px;height:14px;opacity:.55}
+.tr.done .cp{opacity:.55}
+.free{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut);padding:6px 0 4px}
+.free b{color:var(--ink);font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);margin-top:12px}
+.lg span{display:flex;align-items:center;gap:5px}
+.prog{height:12px;border-radius:6px;background:var(--fill);overflow:hidden;margin:12px 0 6px}
+.prog i{display:block;height:100%;background:var(--cl);border-radius:6px;transition:width .3s}
+.cmp{display:block;width:100%;text-align:left;border-radius:12px;padding:12px;background:var(--fill);margin-top:8px;border:2px solid transparent}
+.cmp.on{border-color:var(--pri);background:var(--card)}
+.cmp b{display:flex;justify-content:space-between;font-size:15px}
+.cmp span{display:block;font-size:13px;color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums}
+.rng{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.rng:first-child{border-top:0;padding-top:0}
+.rng label{flex:1;font-weight:500}
+.rng input{width:46%;accent-color:var(--pri);height:30px}
+.rng output{width:4.2em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.proj{width:100%;height:170px;display:block;margin-top:8px}
 .note{border-radius:12px;padding:10px 12px;font-size:14px;background:var(--fill);margin-top:10px}
 .note.warn{background:var(--warn-bg);color:var(--warn)}
 .note.bad{background:var(--bad-bg);color:var(--bad)}
@@ -104,7 +125,7 @@ main{max-width:600px;margin:0 auto;padding:6px 16px calc(96px + env(safe-area-in
 .empty .big{font-size:44px}
 .empty h2{margin:6px 0 4px;font-size:20px}
 
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:10px;padding:2px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fill);border-radius:10px;padding:2px}
 .seg button{padding:8px;border-radius:8px;font-size:14px;font-weight:600;color:var(--mut)}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .toggle{position:relative;width:51px;height:31px;flex:none}
@@ -153,6 +174,7 @@ nav.tabs svg{width:26px;height:26px}
 <main id="view"></main>
 <nav class="tabs">
   <button data-act="tab" data-tab="mes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mes</button>
+  <button data-act="tab" data-tab="ahorro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>Ahorro</button>
   <button data-act="tab" data-tab="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg>Historial</button>
   <button data-act="tab" data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </nav>
@@ -162,7 +184,10 @@ nav.tabs svg{width:26px;height:26px}
 <script>
 "use strict";
 /* ============ Datos ============ */
-const KEY = "cuentamixta-v1", KSYNC = "cuentamixta-sync", VERSION = "2.0";
+const KEY = "cuentamixta-v1", KSYNC = "cuentamixta-sync", VERSION = "3.0";
+// Ahorro: % del sueldo a metas y a colchón, tope del colchón en meses de gastos, lo ya ahorrado antes de la app y nombres de cuentas
+const ahDef = () => ({ on:true, met:10, col:10, meses:3, base:0, cm:"Cuenta de metas", cc:"Cuenta colchón" });
+function fix(o){ if(o && typeof o === "object"){ o.ah = {...ahDef(), ...(o.ah && typeof o.ah === "object" ? o.ah : {})}; } return o; }
 const uid = () => Math.random().toString(36).slice(2, 9);
 const now = () => Date.now();
 function fresh(){
@@ -177,7 +202,7 @@ function fresh(){
     ], meses:{} };
 }
 function valid(o){ return o && typeof o === "object" && o.v === 1 && Array.isArray(o.personas) && o.meses && typeof o.meses === "object"; }
-function load(){ try{ const o = JSON.parse(localStorage.getItem(KEY)); if(valid(o)) return o; }catch(e){} return fresh(); }
+function load(){ try{ const o = JSON.parse(localStorage.getItem(KEY)); if(valid(o)) return fix(o); }catch(e){} return fix(fresh()); }
 let S = load();
 let SY = (()=>{ try{ return JSON.parse(localStorage.getItem(KSYNC)) || null; }catch(e){ return null; } })();
 
@@ -208,13 +233,34 @@ const live = k => S.meses[k] && !S.meses[k].x ? S.meses[k] : null;
 const monthKeys = () => Object.keys(S.meses).filter(k => live(k)).sort();
 
 /* ============ Cálculo ============ */
-function calc(m){
-  const A = m.s[0] || 0, B = m.s[1] || 0, T = A + B;
-  const G = Math.round(m.g.reduce((s, g) => s + (g.i || 0), 0) * 100) / 100;
-  const share = S.reparto === "mitad" || T === 0 ? .5 : A / T;
-  const a0 = Math.round(G * share * 100) / 100;
-  const a1 = Math.round((G - a0) * 100) / 100;            // así siempre suma exacto
-  return { A, B, T, G, share, a:[a0, a1], q:[A - a0, B - a1],
+const r2 = n => Math.round(n * 100) / 100;
+const gastosOf = m => r2(m.g.reduce((s, g) => s + (g.i || 0), 0));
+const rec = (m, i, t) => m.a && m.a[i] && m.a[i][t] !== null && m.a[i][t] !== undefined ? m.a[i][t] : null;
+// Lo que pone cada uno en la común. "igual" = los dos acaban con el mismo dinero libre.
+function aportes(mode, A, B, G, pm, pc){
+  const T = A + B;
+  let a0 = mode === "mitad" || T === 0 ? G / 2
+    : mode === "igual" ? Math.min(G, Math.max(0, (G + (A - B) * (1 - pm - pc)) / 2))
+    : G * A / T;
+  a0 = r2(a0); return [a0, r2(G - a0)];          // así siempre suma exacto
+}
+function mediaG(){ const gs = monthKeys().map(k => gastosOf(S.meses[k])).filter(g => g > 0).slice(-6); return gs.length ? gs.reduce((s, g) => s + g, 0) / gs.length : 0; }
+const topeC = () => r2(mediaG() * (S.ah.meses || 0));
+function colAntes(k){ let t = S.ah.base || 0; monthKeys().filter(x => !k || x < k).forEach(x => [0,1].forEach(i => t += rec(S.meses[x], i, "c") || 0)); return r2(t); }
+function metTotal(year){ let t = 0; monthKeys().filter(x => !year || x.startsWith(year)).forEach(x => [0,1].forEach(i => t += rec(S.meses[x], i, "m") || 0)); return r2(t); }
+function calc(m, k){
+  const A = m.s[0] || 0, B = m.s[1] || 0, T = A + B, G = gastosOf(m);
+  const on = !!S.ah.on, pm = on ? S.ah.met / 100 : 0, pc = on ? S.ah.col / 100 : 0;
+  const a = aportes(S.reparto, A, B, G, pm, pc);
+  const share = G > 0 ? a[0] / G : (S.reparto === "mitad" || T === 0 ? .5 : A / T);
+  const cb = [r2(A * pc), r2(B * pc)], mb = [r2(A * pm), r2(B * pm)];
+  // Si el colchón llega al tope, lo que sobra de colchón va a metas
+  const tope = on ? topeC() : 0, room = tope > 0 && k ? Math.max(0, tope - colAntes(k)) : Infinity;
+  const tc = cb[0] + cb[1], f = tc > room ? (tc ? room / tc : 0) : 1;
+  const col = [0,1].map(i => rec(m, i, "c") ?? r2(cb[i] * f));
+  const met = [0,1].map(i => rec(m, i, "m") ?? r2(mb[i] + cb[i] * (1 - f)));
+  return { A, B, T, G, share, a, cb, mb, col, met, full: on && f < 1,
+    q:[0,1].map(i => r2((i ? B : A) - a[i] - col[i] - met[i])),
     pend: m.g.filter(g => g.i === null).map(g => g.n || "Sin nombre"),
     faltaSueldo: m.s[0] === null || m.s[1] === null };
 }
@@ -235,11 +281,11 @@ function save(kind, k){
   if(SY){ pendingPush = true; setSync("busy", "Guardando…"); clearTimeout(pushT); pushT = setTimeout(push, 1200); }
 }
 function merge(L, R){
-  if(!valid(R)) return L; if(!valid(L)) return R;
-  const out = (R.su || 0) > (L.su || 0) ? {...L, su:R.su, personas:R.personas, reparto:R.reparto, cuenta:R.cuenta, plantilla:R.plantilla} : {...L};
+  if(!valid(R)) return L; if(!valid(L)) return fix(R);
+  const out = (R.su || 0) > (L.su || 0) ? {...L, su:R.su, personas:R.personas, reparto:R.reparto, cuenta:R.cuenta, plantilla:R.plantilla, ah:R.ah || L.ah} : {...L};
   out.meses = {...L.meses};
   for(const k in R.meses){ if(!out.meses[k] || (R.meses[k].u || 0) > (out.meses[k].u || 0)) out.meses[k] = R.meses[k]; }
-  return out;
+  return fix(out);
 }
 const canon = o => JSON.stringify(o, (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.keys(v).sort().reduce((r, x) => (r[x] = v[x], r), {}) : v);
 const b64e = s => { const b = new TextEncoder().encode(s); let r = ""; for(let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode.apply(null, b.subarray(i, i+0x8000)); return btoa(r); };
@@ -313,9 +359,10 @@ function pickStartMonth(){
 const view = () => document.getElementById("view");
 function render(){
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-  document.getElementById("title").textContent = tab === "mes" ? "Cuenta mixta" : tab === "historial" ? "Historial" : "Ajustes";
-  view().innerHTML = tab === "mes" ? vMes() : tab === "historial" ? vHist() : vAjustes();
+  document.getElementById("title").textContent = {mes:"Cuenta mixta", ahorro:"Ahorro", historial:"Historial"}[tab] || "Ajustes";
+  view().innerHTML = tab === "mes" ? vMes() : tab === "ahorro" ? vAhorro() : tab === "historial" ? vHist() : vAjustes();
   if(tab === "mes") paintHero();
+  if(tab === "ahorro") paintAh();
 }
 let needRender = false;
 function softRender(){
@@ -363,46 +410,126 @@ function vMes(){
 }
 function paintHero(){
   const el = view().querySelector("[data-hero]"); if(!el) return;
-  const m = live(cur), c = calc(m);
+  const m = live(cur), c = calc(m, cur), on = !!S.ah.on;
   const tot = document.getElementById("gtot"); if(tot) tot.textContent = fmt(c.G);
+  // Las transferencias de cada uno el día de cobro
+  const rows = i => [
+    {t:"p", l:"Cuenta común", c:S.cuenta || "Cuenta común", v:c.a[i], d:!!m.p[i]},
+    ...(on ? [{t:"m", l:"Metas", c:S.ah.cm, v:c.met[i], d:rec(m, i, "m") !== null},
+              {t:"c", l:"Colchón", c:S.ah.cc, v:c.col[i], d:rec(m, i, "c") !== null}] : [])
+  ].filter(r => r.v > 0 || r.d);
+  const allDone = c.T > 0 && [0,1].every(i => rows(i).every(r => r.d));
   let notes = "";
-  if(c.faltaSueldo) notes += `<div class="note warn">Faltan sueldos: hasta que estén los dos, se reparte a medias.</div>`;
+  if(c.faltaSueldo) notes += `<div class="note warn">Faltan sueldos: hasta que estén los dos, la común se reparte a medias y el ahorro no se calcula.</div>`;
   if(c.pend.length) notes += `<div class="note warn">Pendiente de importe: ${c.pend.map(esc).join(", ")}. El reparto se recalcula al ponerlo.</div>`;
   if(c.T > 0 && c.G > c.T) notes += `<div class="note bad">Los gastos superan lo que cobráis entre los dos.</div>`;
-  const both = m.p[0] && m.p[1];
-  if(!notes && c.T > 0 && c.G > 0) notes = both
-    ? `<div class="note ok">✓ Los dos habéis hecho la transferencia de ${mName(cur)}.</div>`
-    : `<div class="note">${S.reparto === "mitad" ? "Cada uno pone la mitad." : `Los dos ponéis el mismo esfuerzo: el <b>${pct(c.G / c.T)}</b> de vuestro sueldo. Quien cobra más pone más euros, pero el mismo porcentaje.`}</div>`;
+  const neg = [0,1].filter(i => c.T > 0 && c.q[i] < 0);
+  if(neg.length) notes += `<div class="note bad">A ${neg.map(i => esc(nm(i))).join(" y ")} no le llega. Bajad el % de ahorro en la pestaña Ahorro.</div>`;
+  if(c.full) notes += `<div class="note">El colchón ya está lleno: lo que iba al colchón va a metas.</div>`;
+  if(!notes && c.T > 0 && c.G > 0) notes = allDone
+    ? `<div class="note ok">✓ Los dos habéis hecho todas las transferencias de ${mName(cur)}.</div>`
+    : `<div class="note">${S.reparto === "mitad" ? "En la común cada uno pone la mitad." : S.reparto === "igual" ? "Reparto para que los dos acabéis con el mismo dinero libre." : `En la común los dos ponéis el mismo esfuerzo: el <b>${pct(c.G / c.T)}</b> del sueldo.`} Toca el importe para copiarlo y el círculo al hacer la transferencia.</div>`;
+  const cpI = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>`;
   el.innerHTML = `<div class="tot"><span class="muted">Este mes a ${esc(S.cuenta || "la cuenta común")}</span><b class="num">${fmt(c.G)}</b></div>
     <div class="bar"><i style="width:${c.share*100}%;background:var(--p1)"></i><i style="width:${(1-c.share)*100}%;background:var(--p2)"></i></div>
     <div class="legend"><span>${esc(nm(0))} ${pct(c.share)}</span><span>${pct(1-c.share)} ${esc(nm(1))}</span></div>
-    ${[0,1].map(i => `<div class="person">
-      <div class="who"><span class="sw" style="background:var(--p${i+1})"></span>${esc(nm(i))} transfiere</div>
-      <div class="amt num">${fmt(c.a[i])}</div>
-      <div class="left num">Le quedan ${fmt(c.q[i])}${c.q[i] < 0 ? " ⚠️" : ""}</div>
-      <div class="acts">
-        <button class="chip" data-act="copy" data-v="${c.a[i]}">Copiar</button>
-        <button class="chip ${m.p[i] ? "done" : "pri"}" data-act="paid" data-i="${i}" aria-pressed="${!!m.p[i]}">${m.p[i] ? "✓ Hecha" : "Marcar hecha"}</button>
-      </div></div>`).join("")}
+    ${[0,1].map(i => { const s = i ? c.B : c.A, seg = [[c.a[i],"--cm"],[c.met[i],"--mt"],[c.col[i],"--cl"]];
+      return `<div class="pb">
+      <div class="hd"><b><span class="sw" style="background:var(--p${i+1})"></span>${esc(nm(i))}</b><span class="small muted num">cobra ${fmt(s)}</span></div>
+      ${on && s > 0 ? `<div class="split">${seg.map(([v, col]) => `<i style="width:${v / s * 100}%;background:var(${col})"></i>`).join("")}</div>` : ""}
+      ${rows(i).map(r => `<div class="tr ${r.d ? "done" : ""}">
+        <button class="ck ${r.d ? "on" : ""}" data-act="${r.t === "p" ? "paid" : "sav"}" data-i="${i}" data-t="${r.t}" aria-pressed="${r.d}" aria-label="${r.l}: marcar hecha">✓</button>
+        <div class="t">${r.l}<small>${esc(r.c)}</small></div>
+        <button class="cp" data-act="copy" data-v="${r.v}">${fmt(r.v)}${cpI}</button></div>`).join("")}
+      <div class="free"><span>Le queda libre</span><b>${fmt(c.q[i])}</b></div></div>`; }).join("")}
+    ${on ? `<div class="lg"><span><i class="sw" style="background:var(--cm)"></i>Común</span><span><i class="sw" style="background:var(--mt)"></i>Metas</span><span><i class="sw" style="background:var(--cl)"></i>Colchón</span><span><i class="sw" style="background:var(--fill)"></i>Libre</span></div>` : ""}
     ${notes}`;
+}
+
+/* ============ Ahorro ============ */
+function refKey(){ if(live(cur)) return cur; const ks = monthKeys().filter(k => k <= curKey()); return ks.length ? ks[ks.length-1] : monthKeys().pop() || null; }
+function vAhorro(){
+  const a = S.ah;
+  let h = `<div class="card"><div class="field" style="padding:0;border:0"><span class="n" style="font-weight:600">Ahorrar el día de cobro</span>
+    <label class="toggle"><input type="checkbox" ${a.on ? "checked" : ""} data-in="ahon" aria-label="Activar ahorro"><span></span></label></div>
+    <p class="help">Además de la común, cada uno manda un % de su sueldo a metas y otro al colchón. Lo que queda es libre para cada uno.</p></div>`;
+  if(!a.on) return h;
+  h += `<div class="card" id="ahTop"></div>
+    <div class="label">Vuestro plan</div><div class="card">
+    ${[["met","A metas","%",0,40],["col","Al colchón","%",0,40],["meses","Tope del colchón","meses",1,12]].map(([k, l, u, mi, ma]) =>
+      `<div class="rng"><label for="r-${k}">${l}</label><input type="range" id="r-${k}" min="${mi}" max="${ma}" value="${a[k]}" data-in="ahr" data-k="${k}"><output>${a[k]} ${u === "meses" ? (a[k] == 1 ? "mes" : "meses") : "%"}</output></div>`).join("")}
+    <div class="field"><label class="n" for="ahb">Colchón ya ahorrado antes</label><div class="money"><input id="ahb" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="${fmtIn(a.base || null)}" data-in="ahbase"><span>€</span></div></div>
+    <div class="field"><label class="n" for="ahcm">Cuenta de metas</label><input id="ahcm" class="inp" style="width:55%" value="${esc(a.cm)}" data-in="ahcm" autocomplete="off"></div>
+    <div class="field"><label class="n" for="ahcc">Cuenta colchón</label><input id="ahcc" class="inp" style="width:55%" value="${esc(a.cc)}" data-in="ahcc" autocomplete="off"></div>
+    <p class="help">El % es de lo que cobra cada uno ese mes. El tope se calcula con la media de vuestros gastos de casa.</p></div>
+    <div id="ahBot"></div>`;
+  return h;
+}
+function paintAh(){
+  const top = document.getElementById("ahTop"), bot = document.getElementById("ahBot"); if(!top) return;
+  const tope = topeC(), saved = colAntes(null), k = refKey(), c = k ? calc(S.meses[k], k) : null;
+  const cm = c ? c.cb[0] + c.cb[1] : 0, mm = c ? c.mb[0] + c.mb[1] : 0, falta = Math.max(0, tope - saved);
+  const meses = tope <= 0 ? null : falta === 0 ? 0 : cm > 0 ? Math.ceil(falta / cm) : Infinity;
+  const yr = String(new Date().getFullYear());
+  let when = "";
+  if(meses === null) when = "Apuntad un mes con gastos para calcular el tope.";
+  else if(meses === 0) when = "✓ Colchón lleno. Lo que iba al colchón va ahora a metas.";
+  else if(meses === Infinity) when = "Con 0 % al colchón no se llenará nunca.";
+  else { const d = new Date(); d.setMonth(d.getMonth() + meses); when = `Lleno en <b>${meses} ${meses == 1 ? "mes" : "meses"}</b>, hacia ${MESES[d.getMonth()]} de ${d.getFullYear()}.`; }
+  top.innerHTML = `<span class="muted">Colchón</span>
+    <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><b class="num" style="font-size:34px;letter-spacing:-.02em">${fmt(saved, 0)}</b><span class="muted num">de ${fmt(tope, 0)}</span></div>
+    <div class="prog"><i style="width:${tope > 0 ? Math.min(100, saved / tope * 100) : 0}%"></i></div>
+    <p class="help" style="margin-top:4px">${when}</p>
+    <div class="stats"><div class="stat"><span class="small muted">Ahorráis al mes</span><b class="num">${fmt(cm + mm, 0)}</b></div>
+    <div class="stat"><span class="small muted">Al año</span><b class="num">${fmt((cm + mm) * 12, 0)}</b></div>
+    <div class="stat"><span class="small muted">En metas (${yr})</span><b class="num">${fmt(metTotal(yr), 0)}</b></div>
+    <div class="stat"><span class="small muted">Metas en total</span><b class="num">${fmt(metTotal(), 0)}</b></div></div>
+    <p class="help small">Solo cuentan las transferencias marcadas como hechas.</p>`;
+  if(!c || !c.T){ bot.innerHTML = `<div class="card empty"><p class="muted" style="margin:0">Poned los sueldos de un mes para comparar repartos y ver la proyección.</p></div>`; return; }
+  const pm = S.ah.met / 100, pc = S.ah.col / 100;
+  const sys = [["prop","Según sueldo","Mismo % del sueldo a la común"],["mitad","A medias","Misma cantidad cada uno"],["igual","Mismo libre","Acabáis el mes con lo mismo"]];
+  let h = `<div class="label">¿Qué reparto os conviene? · ${mName(k)}</div><div class="card" style="padding-top:8px">
+    ${sys.map(([v, l, d]) => { const a = aportes(v, c.A, c.B, c.G, pm, pc);
+      return `<button class="cmp ${S.reparto === v || (v === "prop" && !["mitad","igual"].includes(S.reparto)) ? "on" : ""}" data-act="rep" data-v="${v}">
+      <b><span>${l}</span><span class="small muted" style="font-weight:500">${d}</span></b>
+      ${[0,1].map(i => `<span>${esc(nm(i))} pone ${fmt(a[i], 0)} · le quedan ${fmt((i ? c.B : c.A) - a[i] - c.col[i] - c.met[i], 0)}</span>`).join("")}</button>`; }).join("")}
+    <p class="help">Toca uno para usarlo. El ahorro (metas y colchón) es igual en los tres.</p></div>
+    <div class="label">Los próximos 24 meses</div><div class="card"><svg class="proj" id="proj" role="img" aria-label="Proyección del ahorro"></svg>
+    <div class="lg" style="margin-top:6px"><span><i class="sw" style="background:var(--cl)"></i>Colchón</span><span><i class="sw" style="background:var(--mt)"></i>Metas (desde hoy)</span></div></div>`;
+  bot.innerHTML = h;
+  // Proyección: colchón hasta el tope y, cuando se llena, todo a metas
+  const svg = document.getElementById("proj"), W = svg.clientWidth || 320, H = 170, N = 24, col = [], met = [];
+  let cc = saved, me = 0;
+  for(let i = 0; i <= N; i++){ col.push(cc); met.push(me); const add = tope > 0 ? Math.min(Math.max(0, tope - cc), cm) : cm; cc += add; me += mm + (cm - add); }
+  const max = Math.max(...col, ...met, 1) * 1.1, l = 6, r = 6, t = 18, b = 20;
+  const x = i => l + (W - l - r) * i / N, y = v => t + (H - t - b) * (1 - v / max);
+  const line = arr => arr.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = (tope > 0 ? `<line x1="${l}" x2="${W-r}" y1="${y(tope)}" y2="${y(tope)}" stroke="var(--cl)" stroke-dasharray="3 4" opacity=".6"/><text x="${l}" y="${y(tope)-5}" font-size="11" fill="var(--mut)">tope ${fmt(tope, 0)}</text>` : "")
+    + [0,12,24].map(i => `<text x="${x(i)}" y="${H-4}" text-anchor="${i ? i === 24 ? "end" : "middle" : "start"}" font-size="11" fill="var(--mut)">${i ? i + " meses" : "hoy"}</text>`).join("")
+    + `<path d="${line(met)}" fill="none" stroke="var(--mt)" stroke-width="2.5" stroke-linejoin="round"/><path d="${line(col)}" fill="none" stroke="var(--cl)" stroke-width="2.5" stroke-linejoin="round"/>`
+    + `<text x="${W-r}" y="${y(met[N]) + (met[N] >= col[N] ? -6 : 14)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--mt)">${fmt(met[N], 0)}</text>`;
 }
 function vHist(){
   const ks = monthKeys();
   if(!ks.length) return `<div class="card empty"><div class="big">📊</div><h2>Aún no hay meses</h2><p class="muted">Cuando empecéis el primer mes, aquí veréis cómo cambian los gastos.</p><button class="btn" data-act="tab" data-tab="mes">Ir al mes</button></div>`;
-  const last = ks.slice(-12), tots = last.map(k => calc(S.meses[k]).G), max = Math.max(...tots, 1);
-  const all = ks.map(k => calc(S.meses[k])).filter(c => c.G > 0);
-  const avg = all.length ? all.reduce((s, c) => s + c.G, 0) / all.length : 0;
+  const last = ks.slice(-12), tots = last.map(k => gastosOf(S.meses[k])), max = Math.max(...tots, 1);
+  const all = ks.map(k => gastosOf(S.meses[k])).filter(g => g > 0);
+  const avg = all.length ? all.reduce((s, g) => s + g, 0) / all.length : 0;
   const yr = String(new Date().getFullYear()), yk = ks.filter(k => k.startsWith(yr));
-  const yt = [0,1].map(i => yk.reduce((s, k) => s + calc(S.meses[k]).a[i], 0));
+  const yt = [0,1].map(i => yk.reduce((s, k) => s + calc(S.meses[k], k).a[i], 0));
+  const ys = yk.reduce((s, k) => s + [0,1].reduce((t, i) => t + (rec(S.meses[k], i, "m") || 0) + (rec(S.meses[k], i, "c") || 0), 0), 0);
   let h = `<div class="label">Gastos de casa por mes</div><div class="card">
     <div class="chart">${last.map((k, j) => `<div class="${k === curKey() ? "cur" : ""}" title="${fmt(tots[j])}"><i style="height:${Math.max(2, tots[j]/max*100)}%"></i><small>${mName(k).slice(0,3)}</small></div>`).join("")}</div>
     <div class="stats"><div class="stat"><span class="small muted">Media al mes</span><b class="num">${fmt(avg, 0)}</b></div>
     <div class="stat"><span class="small muted">Meses apuntados</span><b>${ks.length}</b></div>
     <div class="stat"><span class="small muted">${esc(nm(0))} en ${yr}</span><b class="num">${fmt(yt[0], 0)}</b></div>
-    <div class="stat"><span class="small muted">${esc(nm(1))} en ${yr}</span><b class="num">${fmt(yt[1], 0)}</b></div></div></div>
+    <div class="stat"><span class="small muted">${esc(nm(1))} en ${yr}</span><b class="num">${fmt(yt[1], 0)}</b></div>
+    <div class="stat"><span class="small muted">Ahorrado en ${yr}</span><b class="num">${fmt(ys, 0)}</b></div>
+    <div class="stat"><span class="small muted">Colchón hoy</span><b class="num">${fmt(colAntes(null), 0)}</b></div></div></div>
     <div class="label">Todos los meses</div><div class="card">`;
   ks.slice().reverse().forEach(k => {
-    const m = S.meses[k], c = calc(m), ok = m.p[0] && m.p[1];
+    const m = S.meses[k], c = calc(m, k), ok = m.p[0] && m.p[1];
     h += `<button class="hist" data-act="open" data-k="${k}">
       <div><div class="mn">${mName(k)} ${mYear(k)}</div><div class="sub num">${esc(nm(0))} ${fmt(c.a[0], 0)} · ${esc(nm(1))} ${fmt(c.a[1], 0)}</div></div>
       <div class="r"><div class="num" style="font-weight:650">${fmt(c.G, 0)}</div><div class="sub">${ok ? "✓ Pagado" : c.pend.length ? "Faltan importes" : "Sin pagar"}</div></div></button>`;
@@ -415,8 +542,8 @@ function vAjustes(){
       <input id="p${i}" class="inp" style="width:55%" value="${esc(S.personas[i])}" data-in="pers" data-i="${i}" autocomplete="off"></div>`).join("")}
     <div class="field"><label class="n" for="cta">Cuenta común</label><input id="cta" class="inp" style="width:55%" value="${esc(S.cuenta)}" data-in="cta" autocomplete="off"></div></div>
   <div class="label">Cómo repartís</div><div class="card">
-    <div class="seg"><button data-act="rep" data-v="prop" class="${S.reparto !== "mitad" ? "on" : ""}">Según sueldo</button><button data-act="rep" data-v="mitad" class="${S.reparto === "mitad" ? "on" : ""}">A medias</button></div>
-    <p class="help">${S.reparto === "mitad" ? "Cada uno pone el 50 % de los gastos, cobre lo que cobre." : "Cada uno pone en proporción a lo que cobra ese mes. Es el modelo de cuenta mixta."}</p></div>
+    <div class="seg"><button data-act="rep" data-v="prop" class="${!["mitad","igual"].includes(S.reparto) ? "on" : ""}">Según sueldo</button><button data-act="rep" data-v="mitad" class="${S.reparto === "mitad" ? "on" : ""}">A medias</button><button data-act="rep" data-v="igual" class="${S.reparto === "igual" ? "on" : ""}">Mismo libre</button></div>
+    <p class="help">${S.reparto === "mitad" ? "Cada uno pone el 50 % de los gastos, cobre lo que cobre." : S.reparto === "igual" ? "Quien cobra más pone más, hasta que a los dos os queda el mismo dinero libre." : "Cada uno pone en proporción a lo que cobra ese mes. Es el modelo de cuenta mixta."} En la pestaña Ahorro podéis comparar los tres con vuestros números.</p></div>
   <div class="label">Plantilla de gastos</div><div class="card">
     <p class="help" style="margin:0 0 10px">Es lo que se crea al empezar cada mes. Marca <b>Fijo</b> los que siempre cuestan lo mismo (alquiler, internet) y pon su importe; los demás los rellenas cada mes.</p>`;
   S.plantilla.forEach(p => {
@@ -469,9 +596,16 @@ function act(a, d, el){
     case "addg": { const id = uid(); live(cur).g.push({id, n:"", i:null}); save("mes", cur); render(); const i = view().querySelector(`[data-row="${id}"] .n`); if(i) i.focus(); break; }
     case "delg": { const m = live(cur); m.g = m.g.filter(g => g.id !== d.id); save("mes", cur); render(); break; }
     case "paid": { const m = live(cur); m.p[+d.i] = !m.p[+d.i]; save("mes", cur); paintHero(); if(m.p[+d.i]) toast("Transferencia marcada como hecha"); break; }
+    case "sav": { // Al marcarla se guarda el importe de ese momento; así el historial no cambia si luego tocáis los %
+      const m = live(cur), i = +d.i, t = d.t, c = calc(m, cur);
+      if(!Array.isArray(m.a)) m.a = [{m:null, c:null}, {m:null, c:null}];
+      if(!m.a[i]) m.a[i] = {m:null, c:null};
+      const was = rec(m, i, t) !== null;
+      m.a[i][t] = was ? null : (t === "m" ? c.met[i] : c.col[i]);
+      save("mes", cur); paintHero(); if(!was) toast((t === "m" ? "Metas" : "Colchón") + ": transferencia hecha"); break; }
     case "copy": { const v = (+d.v).toFixed(2).replace(".", ","); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast("Copiado: " + v + " €"), () => toast(v + " €")); break; }
     case "delmes": if(!confirmDel){ confirmDel = true; render(); setTimeout(() => { if(confirmDel){ confirmDel = false; if(tab === "mes") render(); } }, 4000); } else { confirmDel = false; S.meses[cur] = {x:true, u:now()}; save("mes", cur); render(); toast("Mes borrado"); } break;
-    case "rep": S.reparto = d.v; save("ajustes"); render(); break;
+    case "rep": { const y = window.scrollY; S.reparto = d.v; save("ajustes"); render(); window.scrollTo(0, y); break; }
     case "addp": { const id = uid(); S.plantilla.push({id, n:"", i:null, f:false}); save("ajustes"); render(); const i = view().querySelector(`[data-in="pn"][data-id="${id}"]`); if(i) i.focus(); break; }
     case "delp": S.plantilla = S.plantilla.filter(p => p.id !== d.id); save("ajustes"); render(); break;
     case "syncnow": sync(); break;
@@ -518,9 +652,14 @@ document.addEventListener("input", e => {
   else if(t === "cta"){ S.cuenta = el.value; save("ajustes"); }
   else if(t === "pn"){ const p = S.plantilla.find(p => p.id === el.dataset.id); if(p){ p.n = el.value; save("ajustes"); } }
   else if(t === "pi"){ const p = S.plantilla.find(p => p.id === el.dataset.id); if(p){ p.i = parseNum(el.value); save("ajustes"); } }
+  else if(t === "ahr"){ const k = el.dataset.k, v = +el.value; S.ah[k] = v; el.nextElementSibling.textContent = v + " " + (k === "meses" ? (v == 1 ? "mes" : "meses") : "%"); save("ajustes"); paintAh(); }
+  else if(t === "ahbase"){ S.ah.base = parseNum(el.value) || 0; save("ajustes"); paintAh(); }
+  else if(t === "ahcm"){ S.ah.cm = el.value; save("ajustes"); }
+  else if(t === "ahcc"){ S.ah.cc = el.value; save("ajustes"); }
 });
 document.addEventListener("change", e => {
   const el = e.target;
+  if(el.dataset.in === "ahon"){ S.ah.on = el.checked; save("ajustes"); render(); }
   if(el.dataset.in === "pf"){ const p = S.plantilla.find(p => p.id === el.dataset.id); if(p){ p.f = el.checked; if(!p.f) p.i = null; save("ajustes"); render(); } }
   if(el.id === "fileIn" && el.files[0]){
     const fr = new FileReader();
@@ -531,7 +670,7 @@ document.addEventListener("change", e => {
 // Al pulsar "Hecho" en el teclado, cierra el teclado
 document.addEventListener("keydown", e => { if(e.key === "Enter" && e.target.tagName === "INPUT" && e.target.inputMode === "decimal") e.target.blur(); });
 // Al salir de un importe, se muestra bien escrito
-document.addEventListener("focusout", e => { const el = e.target; if(["sal","gi","pi"].includes(el.dataset.in)){ const v = parseNum(el.value); el.value = fmtIn(v); } });
+document.addEventListener("focusout", e => { const el = e.target; if(["sal","gi","pi","ahbase"].includes(el.dataset.in)){ const v = parseNum(el.value); el.value = fmtIn(v); } });
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && SY) sync(); });
 window.addEventListener("online", () => { if(SY) sync(); });
 window.addEventListener("storage", e => { if(e.key === KEY){ S = load(); softRender(); } });

@@ -6,7 +6,8 @@ App: https://edriderofficial-afk.github.io/cuentas-de-casa/
 
 ## Qué hace
 
-- **Mes**: pones los sueldos y los gastos de ese mes (luz, agua… cambian cada mes) y te dice cuánto transfiere cada uno a la cuenta común y cuánto le queda. Botón para copiar el importe y marcar la transferencia como hecha.
+- **Mes**: pones los sueldos y los gastos de ese mes (luz, agua… cambian cada mes) y te dice las transferencias del día de cobro de cada uno: a la cuenta común, a metas y al colchón, y cuánto le queda libre. Tocas el importe para copiarlo y el círculo para marcarla como hecha.
+- **Ahorro**: % del sueldo a metas y al colchón, tope del colchón (en meses de gastos), cuánto lleváis y cuándo se llena, comparativa de repartos (según sueldo, a medias, mismo libre) y proyección a 24 meses. Cuando el colchón está lleno, lo que iba al colchón pasa solo a metas.
 - **Historial**: todos los meses guardados, gráfico de gastos y lo que lleva puesto cada uno en el año.
 - **Ajustes**: nombres, reparto (según sueldo o a medias), plantilla de gastos (fijos y variables), conexión entre los dos móviles y copias de seguridad.
 - Modo oscuro automático, se instala en la pantalla de inicio y funciona sin conexión.
