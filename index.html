@@ -184,7 +184,7 @@ nav.tabs svg{width:26px;height:26px}
 <script>
 "use strict";
 /* ============ Datos ============ */
-const KEY = "cuentamixta-v1", KSYNC = "cuentamixta-sync", VERSION = "3.0";
+const KEY = "cuentamixta-v1", KSYNC = "cuentamixta-sync", VERSION = "3.1";
 // Ahorro: % del sueldo a metas y a colchón, tope del colchón en meses de gastos, lo ya ahorrado antes de la app y nombres de cuentas
 const ahDef = () => ({ on:true, met:10, col:10, meses:3, base:0, cm:"Cuenta de metas", cc:"Cuenta colchón" });
 function fix(o){ if(o && typeof o === "object"){ o.ah = {...ahDef(), ...(o.ah && typeof o.ah === "object" ? o.ah : {})}; } return o; }
@@ -560,7 +560,8 @@ function vAjustes(){
       <div class="field"><span class="n" style="flex:none">Última vez</span><span class="small muted val">${SY.last ? new Date(SY.last).toLocaleString("es-ES", {dateStyle:"short", timeStyle:"short"}) : "—"}</span></div>
       <button class="btn" data-act="syncnow" style="margin-top:12px">Sincronizar ahora</button>
       <button class="btn sec" data-act="copycode">Copiar código para otro dispositivo</button>
-      <p class="help">Para usar la app en el PC: abre la app allí, ve a Ajustes, pega este código y pulsa «Conectar con código». No lo publiques: da acceso a vuestras cuentas.</p>
+      <textarea id="codeBox" class="inp" rows="4" readonly hidden style="margin-top:10px;font:13px/1.35 ui-monospace,Menlo,monospace;word-break:break-all;resize:none"></textarea>
+      <p class="help">Para usarla en otro móvil o en el PC: abre la app allí, ve a Ajustes, pega este código y pulsa «Conectar con código». Si no se copia solo, mantén pulsado el recuadro › Seleccionar todo › Copiar. No lo publiques: da acceso a vuestras cuentas.</p>
       <button class="btn danger" data-act="unlink" style="margin-top:12px">Desconectar este dispositivo</button>`;
   } else {
     h += `<p class="help" style="margin-top:0">Los datos ya se guardan en este dispositivo. Conéctalo a tu repositorio privado de GitHub para tener copia segura y ver lo mismo en el iPhone y en el PC.</p>
@@ -614,10 +615,20 @@ function act(a, d, el){
       if(!o || !r || !t){ toast("Rellena usuario, repositorio y clave"); break; }
       connect({o, r, t}); break; }
     case "usecode": {
-      try{ const c = JSON.parse(atob(document.getElementById("cfgCode").value.trim().replace(/^CM1:/, ""))); if(!c.o || !c.r || !c.t) throw 0; connect(c); }
-      catch(e){ toast("Ese código no es válido"); }
+      const raw = document.getElementById("cfgCode").value, c = parseCode(raw);
+      if(c) connect(c);
+      else if(!raw.trim()) toast("Pega primero el código");
+      else if(/^[\d.,\s€−-]+$/.test(raw.trim())) toast("Eso es un importe, no el código. Vuelve a copiarlo en el otro móvil");
+      else toast("Ese código no está completo. Cópialo otra vez entero");
       break; }
-    case "copycode": { const code = "CM1:" + btoa(JSON.stringify({o:SY.o, r:SY.r, t:SY.t})); (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => toast("Código copiado. Pégalo en el otro dispositivo"), () => toast("No se ha podido copiar")); break; }
+    case "copycode": {
+      const code = "CM1:" + btoa(JSON.stringify({o:SY.o, r:SY.r, t:SY.t})), box = document.getElementById("codeBox");
+      box.value = code; box.hidden = false;
+      const fallback = () => { try{ box.focus(); box.setSelectionRange(0, code.length); return document.execCommand("copy"); }catch(e){ return false; } };
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject())
+        .then(() => toast("Código copiado. Pégalo en el otro móvil"),
+              () => toast(fallback() ? "Código copiado. Pégalo en el otro móvil" : "Cópialo a mano desde el recuadro"));
+      break; }
     case "unlink": SY = null; try{ localStorage.removeItem(KSYNC); }catch(e){} lastErr = ""; initSyncPill(); render(); toast("Desconectado. Los datos siguen aquí"); break;
     case "export": {
       const blob = new Blob([JSON.stringify(S, null, 2)], {type:"application/json"});
@@ -626,6 +637,14 @@ function act(a, d, el){
       setTimeout(() => URL.revokeObjectURL(url), 2000); break; }
     case "import": document.getElementById("fileIn").click(); break;
   }
+}
+// Acepta el código aunque WhatsApp o Notas metan espacios, saltos de línea, comillas o caracteres invisibles
+function parseCode(raw){
+  let s = String(raw || "").replace(/[^A-Za-z0-9+/=:_-]/g, "");
+  const i = s.indexOf("CM1:"); if(i >= 0) s = s.slice(i + 4);
+  s = s.replace(/[:]/g, "").replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+  s += "===".slice((s.length + 3) % 4);
+  try{ const c = JSON.parse(atob(s)); return c && c.o && c.r && c.t ? {o:String(c.o), r:String(c.r), t:String(c.t)} : null; }catch(e){ return null; }
 }
 async function connect(c){
   setSync("busy", "Conectando…");

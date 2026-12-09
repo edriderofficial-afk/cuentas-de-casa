@@ -1,5 +1,5 @@
 // Copia offline de la app. Los datos no pasan por aquí (van al móvil y a vuestro repositorio privado).
-const CACHE = "cuenta-mixta-v3";
+const CACHE = "cuenta-mixta-v4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
