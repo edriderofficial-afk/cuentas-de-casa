@@ -184,7 +184,7 @@ nav.tabs svg{width:26px;height:26px}
 <script>
 "use strict";
 /* ============ Datos ============ */
-const KEY = "cuentamixta-v1", KSYNC = "cuentamixta-sync", VERSION = "3.1";
+const KEY = "cuentamixta-v1", KSYNC = "cuentamixta-sync", VERSION = "3.2";
 // Ahorro: % del sueldo a metas y a colchón, tope del colchón en meses de gastos, lo ya ahorrado antes de la app y nombres de cuentas
 const ahDef = () => ({ on:true, met:10, col:10, meses:3, base:0, cm:"Cuenta de metas", cc:"Cuenta colchón" });
 function fix(o){ if(o && typeof o === "object"){ o.ah = {...ahDef(), ...(o.ah && typeof o.ah === "object" ? o.ah : {})}; } return o; }
@@ -565,7 +565,7 @@ function vAjustes(){
       <button class="btn danger" data-act="unlink" style="margin-top:12px">Desconectar este dispositivo</button>`;
   } else {
     h += `<p class="help" style="margin-top:0">Los datos ya se guardan en este dispositivo. Conéctalo a tu repositorio privado de GitHub para tener copia segura y ver lo mismo en el iPhone y en el PC.</p>
-      <div style="margin-top:12px"><input class="inp" id="cfgCode" placeholder="Pegar código de otro dispositivo" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div style="margin-top:12px"><textarea class="inp" id="cfgCode" rows="4" placeholder="Pegar código de otro dispositivo (empieza por CM1:)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="font:13px/1.35 ui-monospace,Menlo,monospace;word-break:break-all;resize:none"></textarea>
       <button class="btn" data-act="usecode" style="margin-top:8px">Conectar con código</button></div>
       <p class="help" style="text-align:center;margin:14px 0">— o, la primera vez —</p>
       <input class="inp" id="cfgO" placeholder="Usuario de GitHub" autocomplete="off" autocapitalize="off" spellcheck="false" value="edriderofficial-afk">
@@ -619,7 +619,7 @@ function act(a, d, el){
       if(c) connect(c);
       else if(!raw.trim()) toast("Pega primero el código");
       else if(/^[\d.,\s€−-]+$/.test(raw.trim())) toast("Eso es un importe, no el código. Vuelve a copiarlo en el otro móvil");
-      else toast("Ese código no está completo. Cópialo otra vez entero");
+      else { const n = raw.replace(/\s/g, "").length; toast(`Código incompleto: he recibido ${n} caracteres y deberían ser unos 210. Cópialo otra vez entero`); }
       break; }
     case "copycode": {
       const code = "CM1:" + btoa(JSON.stringify({o:SY.o, r:SY.r, t:SY.t})), box = document.getElementById("codeBox");
@@ -644,7 +644,10 @@ function parseCode(raw){
   const i = s.indexOf("CM1:"); if(i >= 0) s = s.slice(i + 4);
   s = s.replace(/[:]/g, "").replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
   s += "===".slice((s.length + 3) % 4);
-  try{ const c = JSON.parse(atob(s)); return c && c.o && c.r && c.t ? {o:String(c.o), r:String(c.r), t:String(c.t)} : null; }catch(e){ return null; }
+  try{ const c = JSON.parse(atob(s)); return c && c.o && c.r && c.t ? {o:String(c.o), r:String(c.r), t:String(c.t)} : null; }catch(e){}
+  // También vale pegar solo la clave github_pat_… (usa el usuario y repositorio de siempre)
+  const t = String(raw || "").match(/github_pat_[A-Za-z0-9_]{40,}/);
+  return t ? {o:"edriderofficial-afk", r:"cuentas-de-casa-datos", t:t[0]} : null;
 }
 async function connect(c){
   setSync("busy", "Conectando…");
